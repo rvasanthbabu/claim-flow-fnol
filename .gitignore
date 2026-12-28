@@ -1,0 +1,30 @@
+# ---- Python ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---- Virtual environments ---------------------------------------------
+.venv/
+venv/
+env/
+
+# ---- Environment / secrets ---------------------------------------------
+.env
+.env.*
+
+# ---- Generated app data (recreate with generate_data.py) -------------
+data/claimflow.db
+data/policies.json
+data/scenarios.json
+data/photos/
+uploads/
+
+# ---- IDE / OS ------------------------------------------------------------
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
