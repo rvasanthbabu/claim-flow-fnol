@@ -2,7 +2,11 @@ from datetime import date
 
 import pytest
 
-from claimflow import config, db, evaluate, tools, triage
+import config
+import db
+import evaluate
+import tools
+import triage
 
 
 @pytest.fixture(autouse=True)
@@ -75,8 +79,8 @@ def test_assign_requires_existing_claim_and_notify_requires_assignment():
 def test_bedrock_backend_with_fake_client(monkeypatch):
     """Exercise BedrockLLM + the live vision path against a stubbed boto3 client (no AWS needed)."""
     import json, boto3
-    from claimflow.agent import ClaimAgent
-    from claimflow.llm import BedrockLLM
+    from agent import ClaimAgent
+    from llm import BedrockLLM
 
     calls = []
 

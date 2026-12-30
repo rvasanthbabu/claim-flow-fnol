@@ -3,14 +3,14 @@
 Credentials are loaded by boto3 from environment variables / the default
 credential chain. Set AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY and (if using
 temporary credentials) AWS_SESSION_TOKEN before running, or set AWS_PROFILE.
-Run: python -m claimflow.check_aws_access
+Run: python -m check_aws_access
 """
 import json
 
 import boto3
 from botocore.exceptions import ClientError, NoCredentialsError, BotoCoreError
 
-from claimflow import config
+import config
 
 AWS_REGION: str = config.AWS_REGION
 

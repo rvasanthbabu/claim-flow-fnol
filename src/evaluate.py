@@ -1,14 +1,15 @@
 """Run every scenario in data/scenarios.json through the agent and compare DB outcomes to expectations.
-   python -m claimflow.evaluate            # offline mock model (no AWS needed)
-   python -m claimflow.evaluate --live     # real Amazon Bedrock (needs AWS credentials + model access)
+   python -m evaluate            # offline mock model (no AWS needed)
+   python -m evaluate --live     # real Amazon Bedrock (needs AWS credentials + model access)
 """
 import json
 import sys
 import tempfile
 from pathlib import Path
 
-from claimflow import config, db
-from claimflow.agent import ClaimAgent
+import config
+import db
+from agent import ClaimAgent
 
 
 def _snapshot():

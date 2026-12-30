@@ -10,7 +10,9 @@ import boto3
 from openai import OpenAI
 from pydantic import BaseModel, Field, ValidationError
 
-from claimflow import config, db, triage
+import config
+import db
+import triage
 
 LossType = Literal["collision", "comprehensive", "glass", "theft", "fire", "water_damage", "storm", "liability"]
 

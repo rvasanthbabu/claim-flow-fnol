@@ -25,7 +25,7 @@ If those are denied too (including by an SCP), this script will say so
 clearly -- at that point only the Bedrock console, run by an account/Org
 admin, or an SCP change, can unblock it.
 
-Run: python -m claimflow.grant_bedrock_model_access
+Run: python -m grant_bedrock_model_access
 """
 import base64
 import json
@@ -33,7 +33,7 @@ import json
 import boto3
 from botocore.exceptions import ClientError, BotoCoreError
 
-from claimflow import config
+import config
 
 MODEL_IDS = [
     config.MODEL_ID,

@@ -7,7 +7,7 @@ import uuid
 import boto3
 from openai import OpenAI
 
-from claimflow import config
+import config
 
 
 class BedrockLLM:

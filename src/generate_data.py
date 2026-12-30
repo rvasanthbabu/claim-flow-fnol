@@ -1,5 +1,5 @@
 """Generate fully synthetic test data: policies, damage photos (+manifest) and test scenarios.
-Run:  python -m claimflow.generate_data      (deterministic; dates are relative to today)
+Run:  python -m generate_data      (deterministic; dates are relative to today)
 """
 import json
 import random
@@ -7,7 +7,7 @@ from datetime import date, timedelta
 
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 
-from claimflow import config
+import config
 
 R = random.Random(42)
 TODAY = date.today()

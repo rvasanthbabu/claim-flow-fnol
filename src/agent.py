@@ -1,8 +1,9 @@
 """The agent: a Bedrock Converse tool-use loop with a strict system prompt."""
 from datetime import date
 
-from claimflow import config, tools
-from claimflow.llm import BedrockLLM, MockLLM, OpenAILLM
+import config
+import tools
+from llm import BedrockLLM, MockLLM, OpenAILLM
 
 SYSTEM_PROMPT = """You are ClaimFlow, a first-notice-of-loss (FNOL) assistant for an insurance company.
 Today's date is {today}.

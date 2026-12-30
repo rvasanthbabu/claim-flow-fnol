@@ -1,9 +1,9 @@
 """One-time setup: create the Bedrock Guardrail used by the agent.
-   python -m claimflow.create_guardrail   then export the printed GUARDRAIL_ID / GUARDRAIL_VERSION values.
+   python -m create_guardrail   then export the printed GUARDRAIL_ID / GUARDRAIL_VERSION values.
 """
 import boto3
 
-from claimflow import config
+import config
 
 client = boto3.client("bedrock", region_name=config.AWS_REGION)
 msg = "Sorry, I can't help with that here. I can connect you with a claims specialist."

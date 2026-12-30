@@ -3,7 +3,7 @@ import json
 import sqlite3
 from contextlib import contextmanager
 
-from claimflow import config
+import config
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS policies (
@@ -47,7 +47,7 @@ def init_db(reset=False):
         if conn.execute("SELECT COUNT(*) FROM policies").fetchone()[0] == 0:
             seed = config.DATA_DIR / "policies.json"
             if not seed.exists():
-                raise FileNotFoundError("data/policies.json missing. Run: python -m claimflow.generate_data")
+                raise FileNotFoundError("data/policies.json missing. Run: python -m generate_data")
             for p in json.loads(seed.read_text()):
                 conn.execute(
                     "INSERT INTO policies VALUES (?,?,?,?,?,?,?,?,?,?)",
