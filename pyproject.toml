@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claimflow-fnol"
+version = "0.1.0"
+requires-python = ">=3.10"
+dynamic = ["dependencies"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = [
+    "agent",
+    "app",
+    "check_aws_access",
+    "config",
+    "create_guardrail",
+    "db",
+    "evaluate",
+    "generate_data",
+    "grant_bedrock_model_access",
+    "llm",
+    "tools",
+    "triage",
+]
