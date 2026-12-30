@@ -1,7 +1,7 @@
 """Deterministic triage rules. The LLM never decides the queue: this module does."""
 from datetime import date
 
-import config
+from claimflow import config
 
 
 def route_claim(claim: dict, policy: dict) -> dict:

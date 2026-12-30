@@ -1,4 +1,4 @@
-"""Streamlit chat UI.   streamlit run app.py"""
+"""Streamlit chat UI. Run with ``streamlit run claimflow/app.py``."""
 import uuid
 from pathlib import Path
 
@@ -6,9 +6,8 @@ import boto3
 import pandas as pd
 import streamlit as st
 
-import config
-import db
-from agent import ClaimAgent
+from claimflow import config, db
+from claimflow.agent import ClaimAgent
 
 st.set_page_config(page_title="ClaimFlow FNOL Agent", page_icon="🛡️", layout="wide")
 db.init_db()

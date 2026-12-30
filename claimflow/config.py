@@ -2,7 +2,7 @@
 import os
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
 PHOTO_DIR = DATA_DIR / "photos"
 UPLOAD_DIR = ROOT / "uploads"

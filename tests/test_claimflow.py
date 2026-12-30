@@ -1,16 +1,8 @@
-import sys
 from datetime import date
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import pytest
 
-import config
-import db
-import evaluate
-import tools
-import triage
+from claimflow import config, db, evaluate, tools, triage
 
 
 @pytest.fixture(autouse=True)
@@ -83,8 +75,8 @@ def test_assign_requires_existing_claim_and_notify_requires_assignment():
 def test_bedrock_backend_with_fake_client(monkeypatch):
     """Exercise BedrockLLM + the live vision path against a stubbed boto3 client (no AWS needed)."""
     import json, boto3
-    from agent import ClaimAgent
-    from llm import BedrockLLM
+    from claimflow.agent import ClaimAgent
+    from claimflow.llm import BedrockLLM
 
     calls = []
 
