@@ -29,6 +29,21 @@ streamlit run app.py
 3. Optional: `python create_guardrail.py` then export `GUARDRAIL_ID` / `GUARDRAIL_VERSION` (blocks card/SSN data, legal advice, payment promises).
 4. Optional: `CLAIMFLOW_S3_BUCKET=<bucket>` stores uploaded photos in S3. `USE_SES=1 SES_SENDER=<verified address>` sends real email (SES sandbox: recipients must be verified too).
 
+Create a local `.env` file (it is git-ignored) and set the variables for the mode you want. For Bedrock:
+```dotenv
+USE_MOCK_LLM=0
+LLM_PROVIDER=bedrock
+AWS_REGION=ap-south-1
+BEDROCK_MODEL_ID=your-enabled-model-or-inference-profile-id
+```
+Configure AWS credentials separately with `aws configure`, an AWS profile, or an IAM role. To use OpenAI instead, set `USE_MOCK_LLM=0`, `LLM_PROVIDER=openai`, and `OPENAI_API_KEY=your-api-key`; `OPENAI_MODEL` is optional (defaults to `gpt-4o-mini`). For offline use, `USE_MOCK_LLM=1` is the default and no model credentials are needed. S3, SES, and Guardrails variables are optional; see the settings above. Other behavior and triage settings have defaults in `config.py`.
+
+Load variables from `.env` before starting the app:
+```bash
+set -a; source .env; set +a
+streamlit run app.py
+```
+
 Least-privilege IAM for the app role: `bedrock:InvokeModel`, `bedrock:ApplyGuardrail`, `s3:GetObject`/`s3:PutObject` on the photo bucket, `ses:SendEmail`.
 
 ## How it works
